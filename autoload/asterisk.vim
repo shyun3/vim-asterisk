@@ -75,7 +75,6 @@ function! asterisk#do(mode, config) abort
         "" Do not jump with keeppos feature
         " NOTE: It doesn't move cursor, so we can assume it works with
         " operator pending mode even if it returns command to execute.
-        let echo = s:generate_echo_cmd(pattern_offseted)
         let restore = s:generate_restore_cmd()
         "" *premove* & *aftermove* : not to cause flickr as mush as possible
         " flick corner case: `#` with under cursor word at the top of window
@@ -91,10 +90,7 @@ function! asterisk#do(mode, config) abort
         else
             let aftermove = "\<C-o>"
         endif
-        " NOTE: To avoid hit-enter prompt, it execute `restore` and `echo`
-        " command separately. I can also implement one function and call it
-        " once instead of separately, should I do this?
-        return printf("%s%s\<CR>%s:%s\<CR>:%s\<CR>", premove, search_cmd, aftermove, restore, echo)
+        return printf("%s%s\<CR>%s:%s\<CR>", premove, search_cmd, aftermove, restore)
     else " Do not jump: Just handle search related
         call s:set_search(pattern)
         return s:generate_set_search_cmd(pattern, a:mode, config)
@@ -196,9 +192,8 @@ function! s:generate_set_search_cmd(pattern, mode, config) abort
     " :h v:searchforward
     let hlsearch = 'let &hlsearch=&hlsearch'
     let searchforward = printf('let v:searchforward = %d', a:config.direction)
-    let echo = s:generate_echo_cmd(a:pattern)
     let esc = (a:mode isnot# 'n' ? "\<Esc>" : '')
-    return printf("%s:\<C-u>%s\<CR>:%s\<CR>:%s\<CR>", esc, hlsearch, searchforward, echo)
+    return printf("%s:\<C-u>%s\<CR>:%s\<CR>", esc, hlsearch, searchforward)
 endfunction
 
 " @return echo_command: String
