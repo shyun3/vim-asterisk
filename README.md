@@ -1,10 +1,5 @@
 vim-asterisk: * -Improved
 ========================
-[![](https://travis-ci.org/haya14busa/vim-asterisk.svg?branch=master)](https://travis-ci.org/haya14busa/vim-asterisk)
-[![](https://ci.appveyor.com/api/projects/status/uurxg9ips6h2cyd3/branch/master?svg=true)](https://ci.appveyor.com/project/haya14busa/vim-asterisk/branch/master)
-[![](https://drone.io/github.com/haya14busa/vim-asterisk/status.png)](https://drone.io/github.com/haya14busa/vim-asterisk/latest)
-[![](https://img.shields.io/github/release/haya14busa/vim-asterisk.svg)](https://github.com/haya14busa/vim-asterisk/releases)
-[![](http://img.shields.io/github/issues/haya14busa/vim-asterisk.svg)](https://github.com/haya14busa/vim-asterisk/issues)
 [![](http://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![](http://img.shields.io/badge/doc-%3Ah%20asterisk.txt-red.svg)](doc/asterisk.txt)
 
@@ -25,6 +20,9 @@ Search selected text.
 
 ### 3. Use smartcase unlike default one
 Default behavior, which sees ignorecase and not smartcase, is not intuitive.
+
+Note that ignorecase can be forced on for each buffer by setting
+`b:asterisk_force_ignorecase` to `1`.
 
 ### 4. Keep cursor position across matches
 It is handy for refactoring to keep cursor position while iterating over matches.
