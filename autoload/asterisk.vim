@@ -68,7 +68,8 @@ function! asterisk#do(mode, config) abort
     " Get offset in current word
     let offset = config.keeppos ? s:get_pos_in_cword(cword, a:mode) : 0
     let pattern_offseted = pattern . (offset is 0 ? '' : key . 's+' . offset)
-    let search_cmd = pre . key . pattern_offseted
+    let force_ignorecase = getbufvar('', 'asterisk_force_ignorecase', 0) ? '\c' : ''
+    let search_cmd = pre . key . pattern_offseted . force_ignorecase
     if config.do_jump
         return search_cmd . "\<CR>"
     elseif config.keeppos && offset isnot 0
@@ -92,8 +93,8 @@ function! asterisk#do(mode, config) abort
         endif
         return printf("%s%s\<CR>%s:%s\<CR>", premove, search_cmd, aftermove, restore)
     else " Do not jump: Just handle search related
-        call s:set_search(pattern)
-        return s:generate_set_search_cmd(pattern, a:mode, config)
+        call s:set_search(pattern . force_ignorecase)
+        return s:generate_set_search_cmd(a:mode, config)
     endif
 endfunction
 
@@ -186,7 +187,7 @@ endfunction
 "" Generate command to turn on search related option like hlsearch to work
 " with :h function-search-undo
 " @return command: String
-function! s:generate_set_search_cmd(pattern, mode, config) abort
+function! s:generate_set_search_cmd(mode, config) abort
     " :h function-search-undo
     " :h v:hlsearch
     " :h v:searchforward
