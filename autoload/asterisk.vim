@@ -69,7 +69,7 @@ function! asterisk#do(mode, config) abort
     let offset = config.keeppos ? s:get_pos_in_cword(cword, a:mode) : 0
     let pattern_offseted = pattern . (offset is 0 ? '' : key . 's+' . offset)
     let force_ignorecase = getbufvar('', 'asterisk_force_ignorecase', 0) ? '\c' : ''
-    let search_cmd = pre . key . pattern_offseted . force_ignorecase
+    let search_cmd = pre . key . force_ignorecase . pattern_offseted
     if config.do_jump
         return search_cmd . "\<CR>"
     elseif config.keeppos && offset isnot 0
